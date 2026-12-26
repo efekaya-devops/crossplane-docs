@@ -66,6 +66,22 @@ spec:
   managementPolicies: ["Observe"]
 ```
 
+{{<hint "important" >}}
+The format of the external name depends on the kind. Some kinds use the name of
+the resource and others use an ID from the Provider. For example:
+
+| Kind | External name |
+| --- | --- |
+| `VPC` in `ec2.aws.upbound.io` | The VPC ID: `vpc-1234567890abcdef0` |
+| `LinuxFunctionApp` in `web.azure.upbound.io` | The full Azure resource ID: `/subscriptions/<id>/resourceGroups/<group>/providers/Microsoft.Web/sites/<name>` |
+| `LinuxWebApp` in `web.azure.upbound.io` | The name: `my-web-app` |
+| `Network` in `compute.gcp.upbound.io` | The name: `my-network` |
+
+A wrong format makes Crossplane look for a resource that doesn't exist. For
+Upjet-based Providers, the `config/externalname.go` file in the Provider's
+repository defines the format for each kind.
+{{< /hint >}}
+
 ### Create a Kubernetes object name
 Create a {{<hover label="oo-name" line="4">}}name{{</hover>}} to use for the
 Kubernetes object.
